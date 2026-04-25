@@ -1,0 +1,26 @@
+{
+  "overview": "A full-stack Water Quality Index (WQI) Calculator dashboard where users input water quality parameters manually or via interactive map, calculate WQI scores using a weighted formula, visualize results with gauge and bar charts, track historical trends, upload CSV data, and export results.",
+  "features": [
+    "Manual parameter input for pH, DO, BOD, Turbidity, and TDS",
+    "WQI calculation engine using weighted arithmetic formula",
+    "Interactive Leaflet.js map with clickable location markers",
+    "Recharts gauge chart and bar chart visualizations",
+    "Client-side CSV upload and batch processing",
+    "Historical trends line chart and results table",
+    "Export results as CSV",
+    "Dark/light mode toggle",
+    "Responsive dashboard with sidebar navigation"
+  ],
+  "category": "productivity",
+  "tags": [
+    "water-quality",
+    "wqi",
+    "calculator",
+    "dashboard",
+    "data-visualization",
+    "leaflet",
+    "recharts",
+    "environmental"
+  ],
+  "last_updated": "2026-04-23T08:10:36.239Z"
+}

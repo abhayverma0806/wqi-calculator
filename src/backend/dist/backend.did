@@ -1,0 +1,52 @@
+type WaterParams = 
+ record {
+   bod: float64;
+   dissolvedOxygen: float64;
+   pH: float64;
+   tds: float64;
+   turbidity: float64;
+ };
+type WQIResult = 
+ record {
+   category: WQICategory;
+   locationName: text;
+   params: WaterParams;
+   score: float64;
+   subIndices: vec SubIndex;
+   timestamp: Timestamp;
+ };
+type WQICategory = 
+ variant {
+   Excellent;
+   Good;
+   Medium;
+   Poor;
+   VeryPoor;
+ };
+type Timestamp = int;
+type SubIndex = 
+ record {
+   parameter: text;
+   qi: float64;
+   value: float64;
+   weight: float64;
+ };
+type LocationId = text;
+type Location = 
+ record {
+   id: LocationId;
+   name: text;
+   params: WaterParams;
+ };
+type HistoryEntry = 
+ record {
+   id: nat;
+   result: WQIResult;
+ };
+service : {
+  calculateWQI: (params: WaterParams, locationName: text) -> (WQIResult);
+  clearHistory: () -> ();
+  getAllLocations: () -> (vec Location) query;
+  getHistory: () -> (vec HistoryEntry) query;
+  getLocationData: (locationId: LocationId) -> (opt Location) query;
+}

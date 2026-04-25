@@ -1,0 +1,35 @@
+// Version: 1.0.0
+type HistoryEntry__954809268 = {id : Nat; result : WQIResult__626006475};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type SubIndex__970753072 =
+  {parameter : Text; qi : Float; value : Float; weight : Float};
+type Timestamp__178285943 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+type WQICategory__996723205 = {#Excellent; #Good; #Medium; #Poor; #VeryPoor};
+type WQIResult__626006475 =
+  {
+    category : WQICategory__996723205;
+    locationName : Text;
+    params : WaterParams__817750874;
+    score : Float;
+    subIndices : [SubIndex__970753072];
+    timestamp : Timestamp__178285943
+  };
+type WaterParams__817750874 =
+  {
+    bod : Float;
+    dissolvedOxygen : Float;
+    pH : Float;
+    tds : Float;
+    turbidity : Float
+  };
+actor {
+  stable history :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?HistoryEntry__954809268]];
+      var elementIndex : Nat__490723111
+    };
+  stable var nextId : Nat
+};
